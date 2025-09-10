@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продвинутый конструктор сайтов</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --danger: #f94144;
+            --gray: #6c757d;
+            --sidebar-width: 280px;
+            --properties-width: 320px;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #f5f5f5;
+            color: var(--dark);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--dark);
+            color: white;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            z-index: 90;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 0;
+        }
+        
+        .sidebar-section h3 {
+            padding: 15px 20px;
+            font-size: 16px;
+            background-color: rgba(0, 0, 0, 0.2);
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .sidebar-section h3 .toggle {
+            cursor: pointer;
+        }
+        
+        .sidebar-content {
+            padding: 10px 0;
+        }
+        
+        .sidebar-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 15px;
+        }
+        
+        .element-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: grab;
+            transition: all 0.3s;
+        }
+        
+        .element-card:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .element-card i {
+            font-size: 24px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .workspace {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .toolbar {
+            padding: 12px 20px;
+            background-color: white;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            z-index: 80;
+        }
+        
+        .tool-btn {
+            background-color: #f1f1f1;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.3s;
+        }
+        
+        .tool-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .tool-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .view-options {
+            display: flex;
+            margin-left: auto;
+        }
+        
+        .view-option {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .view-option:first-child {
+            border-radius: 6px 0 0 6px;
+        }
+        
+        .view-option:last-child {
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .view-option.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .preview-container {
+            flex: 1;
+            padding: 20px;
+            overflow: auto;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .preview-frame {
+            width: 100%;
+            min-height: 400px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: auto;
+            position: relative;
+            transform-origin: top center;
+            transition: all 0.3s;
+        }
+        
+        .preview-frame.desktop {
+            max-width: 1200px;
+        }
+        
+        .preview-frame.tablet {
+            max-width: 768px;
+        }
+        
+        .preview-frame.mobile {
+            max-width: 375px;
+        }
+        
+        .preview-content {
+            padding: 20px;
+            min-height: 100%;
+        }
+        
+        .properties-panel {
+            width: var(--properties-width);
+            background-color: white;
+            border-left: 1px solid #e0e0e0;
+            overflow-y: auto;
+            z-index: 90;
+        }
+        
+        .property-group {
+            margin-bottom: 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .property-group h3 {
+            padding: 15px 20px;
+            margin-bottom: 0;
+            background-color: #f7f7f7;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 16px;
+        }
+        
+        .property-group-content {
+            padding: 15px 20px;
+        }
+        
+        .property-item {
+            margin-bottom: 15px;
+        }
+        
+        .property-item label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .property-item input,
+        .property-item select,
+        .property-item textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .property-item input:focus,
+        .property-item select:focus,
+        .property-item textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .color-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .color-group input {
+            flex: 1;
+        }
+        
+        .color-group .btn {
+            padding: 10px;
+        }
+        
+        .range-value {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .range-value span {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .element {
+            position: relative;
+            margin: 8px 0;
+            padding: 12px;
+            border: 1px dashed transparent;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .element:hover {
+            border-color: var(--primary);
+        }
+        
+        .element.selected {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+        }
+        
+        .element-controls {
+            position: absolute;
+            top: -15px;
+            right: 0;
+            background-color: var(--primary);
+            display: none;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+        
+        .element:hover .element-controls {
+            display: flex;
+        }
+        
+        .element-controls button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .element-controls button:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        .drag-handle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-color: rgba(67, 97, 238, 0.1);
+            cursor: move;
+            display: none;
+            border-radius: 6px 6px 0 0;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 12px;
+        }
+        
+        .element:hover .drag-handle {
+            display: flex;
+        }
+        
+        /* Стили для элементов конструктора */
+        .container-element {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 10px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .button-element {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s;
+            border: none;
+            font-weight: 500;
+        }
+        
+        .button-element:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .text-element {
+            margin: 10px 0;
+            line-height: 1.6;
+            min-height: 1.5em;
+        }
+        
+        .image-element {
+            max-width: 100%;
+            height: auto;
+            margin: 10px 0;
+            display: block;
+            border-radius: 8px;
+        }
+        
+        .icon-element {
+            display: inline-block;
+            font-size: 24px;
+            margin: 5px;
+            color: var(--dark);
+        }
+        
+        .divider-element {
+            height: 1px;
+            background-color: #ddd;
+            margin: 20px 0;
+        }
+        
+        .navbar-element {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .card-element {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px 0;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-element {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        
+        /* Новые стили для улучшенного функционала */
+        .element.dragging {
+            opacity: 0.7;
+            transform: rotate(5deg);
+            z-index: 10000 !important;
+        }
+        
+        .drop-indicator {
+            height: 4px;
+            background-color: var(--primary);
+            margin: 5px 0;
+            border-radius: 2px;
+            display: none;
+        }
+        
+        .element-placeholder {
+            border: 2px dashed var(--primary);
+            background-color: rgba(67, 97, 238, 0.1);
+            height: 50px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+        
+        .element-controls {
+            display: flex !important;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .element:hover .element-controls {
+            opacity: 1;
+        }
+        
+        .layer-item {
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        
+        .layer-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .layer-item.selected {
+            background-color: #e6f0ff;
+        }
+        
+        .layer-handle {
+            cursor: move;
+            margin-right: 10px;
+            color: var(--gray);
+        }
+        
+        .history-panel {
+            padding: 10px;
+        }
+        
+        .history-item {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .history-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .snap-grid {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        
+        .resize-handle {
+            position: absolute;
+            background: var(--primary);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            z-index: 10;
+            display: none;
+        }
+        
+        .element.selected .resize-handle {
+            display: block;
+        }
+        
+        .resize-nw {
+            top: -4px;
+            left: -4px;
+            cursor: nw-resize;
+        }
+        
+        .resize-ne {
+            top: -4px;
+            right: -4px;
+            cursor: ne-resize;
+        }
+        
+        .resize-sw {
+            bottom: -4px;
+            left: -4px;
+            cursor: sw-resize;
+        }
+        
+        .resize-se {
+            bottom: -4px;
+            right: -4px;
+            cursor: se-resize;
+        }
+        
+        .element-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        
+        .element-action {
+            padding: 5px 10px;
+            background: #f1f1f1;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .element-action:hover {
+            background: #e0e0e0;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab-button {
+            padding: 10px 15px;
+            background: #f7f7f7;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .tab-button.active {
+            background: white;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 15px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .grid-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .grid-option {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .grid-option:hover {
+            background: #f0f0f0;
+        }
+        
+        .grid-option.active {
+            border-color: var(--primary);
+            background: #e6f0ff;
+        }
+        
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 220px;
+            }
+            
+            .properties-panel {
+                width: 280px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                max-height: 200px;
+            }
+            
+            .properties-panel {
+                width: 100%;
+                height: auto;
+                max-height: 300px;
+                border-left: none;
+                border-top: 1px solid #e0e0e0;
+            }
+            
+            .toolbar {
+                justify-content: center;
+            }
+            
+            .preview-content {
+                padding: 10px;
+            }
+            
+            .elements-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* Утилиты */
+        .d-none {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-2 {
+            margin-top: 20px;
+        }
+        
+        .mb-2 {
+            margin-bottom: 20px;
+        }
+        
+        .p-3 {
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            WebMaster Pro
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline" id="save-btn">
+                <i class="fas fa-save"></i> Сохранить
+            </button>
+            <button class="btn btn-outline" id="load-btn">
+                <i class="fas fa-folder-open"></i> Загрузить
+            </button>
+            <button class="btn btn-primary" id="export-btn">
+                <i class="fas fa-download"></i> Экспорт HTML
+            </button>
+        </div>
+    </header>
+    
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <h3>
+                    <span><i class="fas fa-th-large"></i> Элементы</span>
+                    <span class="toggle"><i class="fas fa-chevron-down"></i></span>
+                </h3>
+                <div class="sidebar-content">
+                    <div class="elements-grid">
+                        <div class="element-card" data-type="heading">
+                            <i class="fas fa-heading"></i>
+                            Заголовок
+                        </div>
+                        <div class="element-card" data-type="text">
+                            <i class="fas fa-paragraph"></i>
+                            Текст
+                        </div>
+                        <div class="element-card" data-type="button">
+                            <i class="fas fa-square"></i>
+                            Кнопка
+                        </div>
+                        <div class="element-card" data-type="image">
+                            <i class="fas fa-image"></i>
+                            Изображение
+                        </div>
+                        <div class="element-card" data-type="container">
+                            <i class="fas fa-container-storage"></i>
+                            Контейнер
+                        </div>
+                        <div class="element-card" data-type="divider">
+                            <i class="fas fa-minus"></i>
+                            Разделитель
+                        </div>
+                        <div class="element-card" data-type="icon">
+                            <i class="fas fa-icons"></i>
+                            Иконка
+                        </div>
+                        <div class="element-card" data-type="navbar">
+                            <i class="fas fa-bars"></i>
+                            Навигация
+                        </div>
+                        <div class="element-card" data-type="card">
+                            <i class="fas fa-id-card"></i>
+                            Карточка
+                        </div>
+                        <div class="element-card" data-type="form">
+                            <i class="fas fa-window-restore"></i>
+                            Форма
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>
+                    <span><i class="fas fa-palette"></i> Стили</span>
+                    <span class="toggle"><i class="fas fa-chevron-down"></i></span>
+                </h3>
+                <div class="sidebar-content">
+                    <div class="sidebar-item">
+                        <i class="fas fa-paint-brush"></i>
+                        Цветовая схема
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-text-height"></i>
+                        Типографика
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-border-style"></i>
+                        Границы и тени
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>
+                    <span><i class="fas fa-cube"></i> Блоки</span>
+                    <span class="toggle"><i class="fas fa-chevron-down"></i></span>
+                </h3>
+                <div class="sidebar-content">
+                    <div class="sidebar-item">
+                        <i class="fas fa-header"></i>
+                        Шапка сайта
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-sliders-h"></i>
+                        Слайдер
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-th-list"></i>
+                        Таблица цен
+                    </div>
+                    <div class="sidebar-item">
+                        <i class="fas fa-address-card"></i>
+                        Контакты
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="workspace">
+            <div class="toolbar">
+                <button class="tool-btn" id="undo-btn">
+                    <i class="fas fa-undo"></i> Отменить
+                </button>
+                <button class="tool-btn" id="redo-btn">
+                    <i class="fas fa-redo"></i> Повторить
+                </button>
+                <button class="tool-btn" id="preview-btn">
+                    <i class="fas fa-eye"></i> Предпросмотр
+                </button>
+                <button class="tool-btn" id="clear-btn">
+                    <i class="fas fa-trash"></i> Очистить
+                </button>
+                
+                <div class="view-options">
+                    <div class="view-option active" data-view="desktop">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <div class="view-option" data-view="tablet">
+                        <i class="fas fa-tablet-alt"></i>
+                    </div>
+                    <div class="view-option" data-view="mobile">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preview-container">
+                <div class="preview-frame desktop" id="workspace-preview">
+                    <div class="preview-content" id="preview-content">
+                        <h1 class="element" data-type="heading">Добро пожаловать в WebMaster Pro</h1>
+                        <p class="element text-element" data-type="text">Это простой текст. Нажмите дважды, чтобы редактировать. Перетаскивайте элементы, меняйте стили и создавайте уникальные сайты!</p>
+                        <div class="element button-element" data-type="button">Пример кнопки</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="properties-panel">
+            <div class="property-group">
+                <h3>
+                    <span><i class="fas fa-cog"></i> Свойства элемента</span>
+                </h3>
+                <div class="property-group-content">
+                    <div class="property-item">
+                        <label>Тип элемента</label>
+                        <input type="text" id="prop-type" value="Текст" disabled>
+                    </div>
+                    <div class="property-item">
+                        <label>Содержимое</label>
+                        <textarea id="prop-content" rows="3">Пример текста</textarea>
+                    </div>
+                    <div class="property-item">
+                        <label>ID элемента</label>
+                        <input type="text" id="prop-id" placeholder="Введите ID">
+                    </div>
+                    <div class="property-item">
+                        <label>Классы</label>
+                        <input type="text" id="prop-classes" placeholder="class1 class2">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="property-group">
+                <h3>
+                    <span><i class="fas fa-palette"></i> Стили</span>
+                </h3>
+                <div class="property-group-content">
+                    <div class="property-item">
+                        <label>Цвет фона</label>
+                        <div class="color-group">
+                            <input type="color" id="prop-bgcolor" value="#ffffff">
+                            <button class="btn" id="bg-transparent"><i class="fas fa-slash"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-item">
+                        <label>Цвет текста</label>
+                        <input type="color" id="prop-color" value="#000000">
+                    </div>
+                    <div class="property-item">
+                        <label>Размер шрифта</label>
+                        <div class="range-value">
+                            <input type="range" id="prop-fontsize-range" min="8" max="72" value="16">
+                            <span id="prop-fontsize-value">16px</span>
+                        </div>
+                    </div>
+                    <div class="property-item">
+                        <label>Выравнивание</label>
+                        <select id="prop-align">
+                            <option value="left">По левому краю</option>
+                            <option value="center">По центру</option>
+                            <option value="right">По правому краю</option>
+                            <option value="justify">По ширине</option>
+                        </select>
+                    </div>
+                    <div class="property-item">
+                        <label>Отступы</label>
+                        <input type="text" id="prop-padding" placeholder="10px или 10px 20px">
+                    </div>
+                    <div class="property-item">
+                        <label>Поля</label>
+                        <input type="text" id="prop-margin" placeholder="10px или 10px 20px">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="property-group">
+                <h3>
+                    <span><i class="fas fa-magic"></i> Дополнительно</span>
+                </h3>
+                <div class="property-group-content">
+                    <div class="property-item">
+                        <label>Анимация</label>
+                        <select id="prop-animation">
+                            <option value="">Нет</option>
+                            <option value="fade">Появление</option>
+                            <option value="slide">Сдвиг</option>
+                            <option value="bounce">Отскок</option>
+                        </select>
+                    </div>
+                    <div class="property-item">
+                        <label>Тень</label>
+                        <select id="prop-shadow">
+                            <option value="">Нет</option>
+                            <option value="small">Маленькая</option>
+                            <option value="medium">Средняя</option>
+                            <option value="large">Большая</option>
+                        </select>
+                    </div>
+                    <div class="property-item">
+                        <label>Граница</label>
+                        <input type="text" id="prop-border" placeholder="1px solid #ddd">
+                    </div>
+                    <div class="property-item">
+                        <label>Радиус границ</label>
+                        <input type="text" id="prop-radius" placeholder="5px">
+                    </div>
+                    <div class="property-item">
+                        <label>Дополнительные стили</label>
+                        <textarea id="prop-styles" rows="3" placeholder="стиль: значение;"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="export-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Экспорт HTML</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="property-item">
+                <label>Название сайта</label>
+                <input type="text" id="export-title" value="Мой сайт">
+            </div>
+            <div class="property-item">
+                <label>Описание</label>
+                <textarea id="export-description" rows="3">Сайт создан в WebMaster Pro</textarea>
+            </div>
+            <div class="property-item">
+                <label>Ключевые слова</label>
+                <input type="text" id="export-keywords" placeholder="сайт, конструктор, html">
+            </div>
+            <div class="property-item">
+                <label>Подключить Bootstrap</label>
+                <input type="checkbox" id="export-bootstrap" checked>
+            </div>
+            <div class="property-item">
+                <label>Подключить FontAwesome</label>
+                <input type="checkbox" id="export-fontawesome" checked>
+            </div>
+            <div class="text-center mt-2">
+                <button class="btn btn-primary" id="download-btn">
+                    <i class="fas fa-download"></i> Скачать HTML
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="image-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Добавление изображения</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="property-item">
+                <label>URL изображения</label>
+                <input type="text" id="image-url" placeholder="https://example.com/image.jpg">
+            </div>
+            <div class="property-item">
+                <label>Или загрузите файл</label>
+                <input type="file" id="image-upload" accept="image/*">
+            </div>
+            <div class="property-item">
+                <label>Альтернативный текст</label>
+                <input type="text" id="image-alt" placeholder="Описание изображения">
+            </div>
+            <div class="property-item">
+                <label>Размер</label>
+                <select id="image-size">
+                    <option value="auto">Оригинальный</option>
+                    <option value="100%">По ширине контейнера</option>
+                    <option value="50%">50% ширины</option>
+                    <option value="300px">300px</option>
+                    <option value="custom">Произвольный</option>
+                </select>
+            </div>
+            <div class="text-center mt-2">
+                <button class="btn btn-primary" id="insert-image">
+                    <i class="fas fa-plus"></i> Вставить изображение
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <input type="file" id="project-file" accept=".json" style="display: none;">
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Текущий выбранный элемент
+            let selectedElement = null;
+            let isDragging = false;
+            let isResizing = false;
+            let currentView = 'desktop';
+            
+            // Инициализация приложения
+            function init() {
+                // Добавляем обработчики событий для элементов
+                document.querySelectorAll('.element-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const type = card.getAttribute('data-type');
+                        addNewElement(type);
+                    });
+                });
+                
+                // Обработчики для кнопок тулбара
+                document.getElementById('export-btn').addEventListener('click', () => {
+                    document.getElementById('export-modal').style.display = 'flex';
+                });
+                
+                document.getElementById('preview-btn').addEventListener('click', () => {
+                    alert('Функция предпросмотра в разработке');
+                });
+                
+                document.getElementById('clear-btn').addEventListener('click', () => {
+                    if (confirm('Очистить рабочую область?')) {
+                        document.getElementById('preview-content').innerHTML = '';
+                    }
+                });
+                
+                document.getElementById('save-btn').addEventListener('click', () => {
+                    saveProject();
+                });
+                
+                document.getElementById('load-btn').addEventListener('click', () => {
+                    document.getElementById('project-file').click();
+                });
+                
+                document.getElementById('project-file').addEventListener('change', (e) => {
+                    loadProject(e.target.files[0]);
+                });
+                
+                // Обработчики для модальных окон
+                document.querySelectorAll('.close-modal').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        btn.closest('.modal').style.display = 'none';
+                    });
+                });
+                
+                // Обработчики для изменения вида
+                document.querySelectorAll('.view-option').forEach(option => {
+                    option.addEventListener('click', () => {
+                        document.querySelectorAll('.view-option').forEach(opt => {
+                            opt.classList.remove('active');
+                        });
+                        option.classList.add('active');
+                        
+                        const view = option.getAttribute('data-view');
+                        changeView(view);
+                    });
+                });
+                
+                // Обработчики для свойств элементов
+                document.getElementById('prop-content').addEventListener('input', (e) => {
+                    if (selectedElement) {
+                        selectedElement.innerHTML = e.target.value;
+                    }
+                });
+                
+                document.getElementById('prop-bgcolor').addEventListener('input', (e) => {
+                    if (selectedElement) {
+                        selectedElement.style.backgroundColor = e.target.value;
+                    }
+                });
+                
+                document.getElementById('prop-color').addEventListener('input', (e) => {
+                    if (selectedElement) {
+                        selectedElement.style.color = e.target.value;
+                    }
+                });
+                
+                document.getElementById('prop-fontsize-range').addEventListener('input', (e) => {
+                    const value = e.target.value + 'px';
+                    document.getElementById('prop-fontsize-value').textContent = value;
+                    if (selectedElement) {
+                        selectedElement.style.fontSize = value;
+                    }
+                });
+                
+                document.getElementById('prop-align').addEventListener('change', (e) => {
+                    if (selectedElement) {
+                        selectedElement.style.textAlign = e.target.value;
+                    }
+                });
+                
+                // Обработчик для добавления изображения
+                document.getElementById('insert-image').addEventListener('click', () => {
+                    const url = document.getElementById('image-url').value;
+                    const alt = document.getElementById('image-alt').value;
+                    
+                    if (url) {
+                        addImageElement(url, alt);
+                        document.getElementById('image-modal').style.display = 'none';
+                    } else {
+                        alert('Введите URL изображения');
+                    }
+                });
+                
+                // Обработчик для скачивания HTML
+                document.getElementById('download-btn').addEventListener('click', () => {
+                    exportToHTML();
+                });
+                
+                // Делегирование событий для элементов в рабочей области
+                document.getElementById('preview-content').addEventListener('click', (e) => {
+                    const element = e.target.closest('.element');
+                    if (element) {
+                        selectElement(element);
+                    }
+                });
+                
+                // Инициализация рабочей области
+                initWorkspace();
+            }
+            
+            // Инициализация рабочей области
+            function initWorkspace() {
+                // Добавляем начальные элементы, если область пуста
+                const previewContent = document.getElementById('preview-content');
+                if (previewContent.children.length === 0) {
+                    const welcomeHeading = createElement('heading', 'Добро пожаловать в WebMaster Pro');
+                    const welcomeText = createElement('text', 'Это простой текст. Нажмите дважды, чтобы редактировать. Перетаскивайте элементы, меняйте стили и создавайте уникальные сайты!');
+                    const welcomeButton = createElement('button', 'Пример кнопки');
+                    
+                    previewContent.appendChild(welcomeHeading);
+                    previewContent.appendChild(welcomeText);
+                    previewContent.appendChild(welcomeButton);
+                }
+            }
+            
+            // Создание нового элемента
+            function createElement(type, content) {
+                const element = document.createElement('div');
+                
+                switch(type) {
+                    case 'heading':
+                        element.innerHTML = '<h1>' + content + '</h1>';
+                        element.className = 'element';
+                        element.setAttribute('data-type', 'heading');
+                        break;
+                    case 'text':
+                        element.innerHTML = '<p>' + content + '</p>';
+                        element.className = 'element text-element';
+                        element.setAttribute('data-type', 'text');
+                        break;
+                    case 'button':
+                        element.innerHTML = '<button class="button-element">' + content + '</button>';
+                        element.className = 'element';
+                        element.setAttribute('data-type', 'button');
+                        break;
+                    case 'image':
+                        element.innerHTML = '<img src="' + content + '" alt="Изображение" class="image-element">';
+                        element.className = 'element';
+                        element.setAttribute('data-type', 'image');
+                        break;
+                    default:
+                        element.innerHTML = content;
+                        element.className = 'element';
+                        element.setAttribute('data-type', type);
+                }
+                
+                return element;
+            }
+            
+            // Добавление нового элемента
+            function addNewElement(type) {
+                const contentMap = {
+                    'heading': 'Новый заголовок',
+                    'text': 'Это новый текстовый блок. Нажмите дважды, чтобы редактировать содержимое.',
+                    'button': 'Новая кнопка',
+                    'image': 'https://via.placeholder.com/300x200',
+                    'container': '<div class="container-element">Новый контейнер</div>',
+                    'divider': '<hr class="divider-element">',
+                    'icon': '<i class="fas fa-star icon-element"></i>',
+                    'navbar': '<nav class="navbar-element">Навигационная панель</nav>',
+                    'card': '<div class="card-element">Новая карточка</div>',
+                    'form': '<div class="form-element"><div class="form-group"><label>Поле ввода</label><input type="text"></div></div>'
+                };
+                
+                const element = createElement(type, contentMap[type] || 'Новый элемент');
+                document.getElementById('preview-content').appendChild(element);
+                
+                // Выбираем новый элемент
+                selectElement(element);
+            }
+            
+            // Добавление изображения
+            function addImageElement(url, alt) {
+                const element = document.createElement('div');
+                element.className = 'element';
+                element.setAttribute('data-type', 'image');
+                element.innerHTML = `<img src="${url}" alt="${alt || 'Изображение'}" class="image-element">`;
+                
+                document.getElementById('preview-content').appendChild(element);
+                selectElement(element);
+            }
+            
+            // Выбор элемента
+            function selectElement(element) {
+                // Убираем выделение с предыдущего элемента
+                if (selectedElement) {
+                    selectedElement.classList.remove('selected');
+                }
+                
+                // Выделяем новый элемент
+                selectedElement = element;
+                element.classList.add('selected');
+                
+                // Обновляем свойства элемента
+                updatePropertiesPanel(element);
+            }
+            
+            // Обновление панели свойств
+            function updatePropertiesPanel(element) {
+                const type = element.getAttribute('data-type');
+                document.getElementById('prop-type').value = getElementTypeName(type);
+                
+                // Обновляем содержимое
+                if (type === 'image') {
+                    document.getElementById('prop-content').value = element.querySelector('img').src;
+                } else {
+                    document.getElementById('prop-content').value = element.textContent;
+                }
+                
+                // Обновляем стили
+                document.getElementById('prop-bgcolor').value = rgbToHex(element.style.backgroundColor || '#ffffff');
+                document.getElementById('prop-color').value = rgbToHex(element.style.color || '#000000');
+                
+                const fontSize = parseInt(element.style.fontSize) || 16;
+                document.getElementById('prop-fontsize-range').value = fontSize;
+                document.getElementById('prop-fontsize-value').textContent = fontSize + 'px';
+                
+                document.getElementById('prop-align').value = element.style.textAlign || 'left';
+            }
+            
+            // Получение читаемого имени типа элемента
+            function getElementTypeName(type) {
+                const typeNames = {
+                    'heading': 'Заголовок',
+                    'text': 'Текст',
+                    'button': 'Кнопка',
+                    'image': 'Изображение',
+                    'container': 'Контейнер',
+                    'divider': 'Разделитель',
+                    'icon': 'Иконка',
+                    'navbar': 'Навигация',
+                    'card': 'Карточка',
+                    'form': 'Форма'
+                };
+                
+                return typeNames[type] || 'Элемент';
+            }
+            
+            // Конвертация RGB в HEX
+            function rgbToHex(rgb) {
+                if (!rgb || rgb === '') return '#000000';
+                
+                if (rgb.indexOf('rgb') === -1) return rgb;
+                
+                const parts = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+                if (!parts) return '#000000';
+                
+                const r = parseInt(parts[1]).toString(16).padStart(2, '0');
+                const g = parseInt(parts[2]).toString(16).padStart(2, '0');
+                const b = parseInt(parts[3]).toString(16).padStart(2, '0');
+                
+                return `#${r}${g}${b}`;
+            }
+            
+            // Изменение вида (десктоп, планшет, мобильный)
+            function changeView(view) {
+                const frame = document.getElementById('workspace-preview');
+                frame.classList.remove('desktop', 'tablet', 'mobile');
+                frame.classList.add(view);
+                currentView = view;
+            }
+            
+            // Сохранение проекта
+            function saveProject() {
+                const elements = document.getElementById('preview-content').innerHTML;
+                const project = {
+                    elements: elements,
+                    savedAt: new Date().toISOString()
+                };
+                
+                const data = JSON.stringify(project);
+                const blob = new Blob([data], {type: 'application/json'});
+                
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'webmaster-project.json';
+                a.click();
+            }
+            
+            // Загрузка проекта
+            function loadProject(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const project = JSON.parse(e.target.result);
+                        document.getElementById('preview-content').innerHTML = project.elements;
+                        
+                        // Добавляем обработчики для загруженных элементов
+                        document.querySelectorAll('.element').forEach(element => {
+                            element.addEventListener('click', () => {
+                                selectElement(element);
+                            });
+                        });
+                        
+                        alert('Проект успешно загружен!');
+                    } catch (error) {
+                        alert('Ошибка при загрузке проекта: ' + error.message);
+                    }
+                };
+                reader.readAsText(file);
+            }
+            
+            // Экспорт в HTML
+            function exportToHTML() {
+                const title = document.getElementById('export-title').value;
+                const description = document.getElementById('export-description').value;
+                const keywords = document.getElementById('export-keywords').value;
+                const useBootstrap = document.getElementById('export-bootstrap').checked;
+                const useFontAwesome = document.getElementById('export-fontawesome').checked;
+                
+                const content = document.getElementById('preview-content').innerHTML;
+                
+                let html = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${title}</title>
+    <meta name="description" content="${description}">
+    <meta name="keywords" content="${keywords}">`;
+                
+                if (useBootstrap) {
+                    html += `
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">`;
+                }
+                
+                if (useFontAwesome) {
+                    html += `
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">`;
+                }
+                
+                html += `
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        
+        .container-element {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 10px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .button-element {
+            display: inline-block;
+            background-color: #4361ee;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s;
+            border: none;
+            font-weight: 500;
+        }
+        
+        .button-element:hover {
+            background-color: #3a0ca3;
+            transform: translateY(-2px);
+        }
+        
+        .text-element {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .image-element {
+            max-width: 100%;
+            height: auto;
+            margin: 10px 0;
+            display: block;
+            border-radius: 8px;
+        }
+        
+        .icon-element {
+            display: inline-block;
+            font-size: 24px;
+            margin: 5px;
+            color: #212529;
+        }
+        
+        .divider-element {
+            height: 1px;
+            background-color: #ddd;
+            margin: 20px 0;
+        }
+        
+        .navbar-element {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .card-element {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px 0;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-element {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        ${content}
+    </div>
+</body>
+</html>`;
+                
+                const blob = new Blob([html], {type: 'text/html'});
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `${title.toLowerCase().replace(/\s+/g, '-')}.html`;
+                a.click();
+                
+                document.getElementById('export-modal').style.display = 'none';
+            }
+            
+            // Запуск инициализации
+            init();
+        });
+    </script>
+</body>
+</html>
